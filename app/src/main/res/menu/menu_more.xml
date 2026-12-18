@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_cloud_connect"
+        android:title="Conectar Nube (Kasm / Neko / noVNC)" />
+    <item
+        android:id="@+id/action_local_mode"
+        android:title="Modo Local (WebView)" />
+    <item
+        android:id="@+id/action_new_tab"
+        android:title="Nueva pestaña" />
+    <item
+        android:id="@+id/action_toggle_adblock"
+        android:title="Bloqueador de anuncios: ON" />
+    <item
+        android:id="@+id/action_toggle_desktop"
+        android:title="Sitio de escritorio" />
+</menu>
