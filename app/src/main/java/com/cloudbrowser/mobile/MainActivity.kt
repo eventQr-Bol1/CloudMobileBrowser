@@ -29,7 +29,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import java.io.ByteArrayInputStream
 
 class MainActivity : AppCompatActivity() {
 
@@ -41,15 +40,9 @@ class MainActivity : AppCompatActivity() {
 
     private val tabs = mutableListOf<WebView>()
     private var currentTabIndex = 0
-    private var adBlockEnabled = true
+    private var adBlockEnabled = false
     private var desktopMode = false
     private var isCloudMode = false
-
-    private val adHosts = listOf(
-        "doubleclick.net", "googlesyndication.com", "googleadservices.com",
-        "adservice.google.com", "ads.yahoo.com", "adnxs.com",
-        "taboola.com", "outbrain.com", "popads.net", "zedo.com", "moatads.com"
-    )
 
     private val prefs by lazy { getSharedPreferences("cloud_browser_prefs", Context.MODE_PRIVATE) }
 
@@ -128,7 +121,7 @@ class MainActivity : AppCompatActivity() {
                 builtInZoomControls = true
                 displayZoomControls = false
                 mediaPlaybackRequiresUserGesture = false
-                mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
                 cacheMode = WebSettings.LOAD_DEFAULT
             }
 
@@ -169,12 +162,6 @@ class MainActivity : AppCompatActivity() {
                     view: WebView?,
                     request: WebResourceRequest?
                 ): WebResourceResponse? {
-                    if (adBlockEnabled && !isCloudMode) {
-                        val host = request?.url?.host ?: return null
-                        if (adHosts.any { host.contains(it, ignoreCase = true) }) {
-                            return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
-                        }
-                    }
                     return super.shouldInterceptRequest(view, request)
                 }
 
